@@ -378,3 +378,76 @@ img[src^="http://face.t.sinajs.cn/"][src*="/expression/"] {
 .archive-more[hidden] { display: none; }
 .archive-more:disabled { opacity: .6; }
 @media (max-width: 600px) { .filter-controls .search-label { flex-basis: 100%; } .filter-controls select { min-width: 100px; } }
+
+/* Keep the current reading position while the original image is open. */
+html:has(.image-viewer[open]) {
+    overflow: hidden;
+    scrollbar-gutter: stable;
+}
+
+.post-images button {
+    padding: 0;
+    border: 0;
+    background: transparent;
+    border-radius: 8px;
+    cursor: zoom-in;
+}
+
+.post-images button img {
+    display: block;
+    cursor: zoom-in;
+}
+
+.image-viewer {
+    position: fixed;
+    inset: 0;
+    margin: 0;
+    width: 100%;
+    height: 100%;
+    height: 100dvh;
+    max-width: none;
+    max-height: none;
+    box-sizing: border-box;
+    padding: 12px;
+    border: 0;
+    background: transparent;
+    cursor: zoom-out;
+    overscroll-behavior: contain;
+}
+
+.image-viewer[open] {
+    display: grid;
+    place-items: center;
+}
+
+.image-viewer::backdrop {
+    background: rgba(3, 8, 19, .92);
+}
+
+.image-viewer img {
+    max-width: 100%;
+    max-height: calc(100vh - 24px);
+    max-height: calc(100dvh - 24px);
+    object-fit: contain;
+}
+
+.image-viewer button {
+    position: absolute;
+    top: max(12px, env(safe-area-inset-top));
+    right: max(12px, env(safe-area-inset-right));
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 1px solid #ffffff55;
+    border-radius: 50%;
+    background: #0f172ae6;
+    color: white;
+    font: 28px/1 sans-serif;
+    cursor: pointer;
+}
+
+.post-images button:focus-visible,
+.image-viewer button:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+}

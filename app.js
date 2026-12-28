@@ -45,8 +45,42 @@ function renderArchiveImages(images) {
     }
     const urls = (images || []).map(url => safeUrl(url)).filter(Boolean);
     if (!urls.length) return '';
-    return `<div class="post-images">${urls.map(url => `<a href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer"><img src="${escapeHtml(url)}" alt="微博图片" loading="lazy"></a>`).join('')}</div>`;
+    const buttons = urls.map((url, index) =>
+        `<button type="button" aria-label="放大第 ${index + 1} 张图片" aria-haspopup="dialog">
+            <img src="${escapeHtml(url)}" alt="博文配图" loading="lazy">
+        </button>`
+    );
+    return `<div class="post-images">${buttons.join('')}</div>`;
 }
+
+function setupImageViewer() {
+    const dialog = document.createElement('dialog');
+    dialog.className = 'image-viewer';
+    dialog.setAttribute('aria-label', '图片预览');
+    dialog.innerHTML = `
+        <button type="button" aria-label="关闭图片" autofocus>×</button>
+        <img alt="放大的博文配图">
+    `;
+    document.body.append(dialog);
+    const image = dialog.querySelector('img');
+    let trigger;
+
+    document.getElementById('timeline').addEventListener('click', event => {
+        const button = event.target.closest('.post-images button');
+        if (!button || dialog.open) return;
+        trigger = button;
+        image.src = button.querySelector('img').src;
+        dialog.showModal();
+    });
+
+    dialog.addEventListener('click', () => dialog.close());
+    dialog.addEventListener('close', () => {
+        image.removeAttribute('src');
+        trigger?.focus({ preventScroll: true });
+    });
+}
+
+setupImageViewer();
 
 function renderOriginal(original) {
     if (!original) return '';
