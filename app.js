@@ -301,7 +301,7 @@ function renderComment(comment) {
             <div class="comment-text">${safeRichText(comment.text)}</div>
             ${comment.reply_text ? `
                 <div class="reply-box">
-                    <div class="reply-label">Blogger Replied:</div>
+                    <div class="reply-label">${comment.x_reply_id ? '作者 @WaveGZS' : 'Blogger Replied:'}</div>
                     <div class="reply-text">${safeRichText(comment.reply_text)}</div>
                 </div>
             ` : ''}
